@@ -1,281 +1,256 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday Chacha Ji! 🎂✨</title>
-    <!-- Canvas Confetti Library for amazing effects -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            background: linear-gradient(135deg, #ffe5ec 0%, #c9e4de 50%, #dbcdf0 100%);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            height: 100vh;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Poppins', 'Segoe UI', sans-serif;
-            overflow: hidden;
-            text-align: center;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Friendship Day | Suraj</title>
 
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+<!-- Google Fonts & Canvas Confetti Library -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
-        /* Initial Gift Box Section */
-        #gift-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-            transition: transform 0.3s;
-            z-index: 20;
-        }
-        #gift-container:hover {
-            transform: scale(1.1);
-        }
-        .gift-box {
-            font-size: 7rem;
-            animation: shake 1.5s infinite;
-        }
-        .click-text {
-            font-size: 1.5rem;
-            color: #ff4757;
-            font-weight: bold;
-            background: white;
-            padding: 8px 20px;
-            border-radius: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            margin-top: 15px;
-        }
+<style>
 
-        /* Main Birthday Card (Hidden initially) */
-        .card {
-            display: none;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 40px;
-            border-radius: 30px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-            backdrop-filter: blur(15px);
-            border: 3px solid #fff;
-            max-width: 550px;
-            width: 90%;
-            z-index: 10;
-            transform: scale(0.7);
-            opacity: 0;
-            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
 
-        .card.show {
-            display: block;
-            transform: scale(1);
-            opacity: 1;
-        }
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #0f172a, #1e1b4b, #4c1d95, #831843);
+  background-size: 400% 400%;
+  animation: bg 12s ease infinite;
+  perspective: 1000px;
+}
 
-        h1 {
-            color: #ff4757;
-            font-size: 3rem;
-            margin: 10px 0;
-            animation: shine 2s linear infinite;
-            background: linear-gradient(to right, #ff4757, #ff6b81, #ff4757);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+@keyframes bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
 
-        h2 {
-            color: #2f3542;
-            font-size: 2rem;
-            margin-top: 0;
-        }
+/* Glassmorphism Card with Float Effect */
+.card {
+  width: 90%;
+  max-width: 750px;
+  padding: 40px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(255,255,255,0.05);
+  color: white;
+  animation: floatCard 4s ease-in-out infinite alternate, fade 1.2s ease-out;
+  position: relative;
+  z-index: 10;
+}
 
-        p {
-            color: #4a4a4a;
-            font-size: 1.25rem;
-            line-height: 1.7;
-            font-weight: 500;
-        }
+@keyframes floatCard {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-10px) rotate(0.5deg); }
+}
 
-        .dolu-name {
-            font-size: 1.4rem;
-            color: #ff4757;
-            font-weight: bold;
-            margin-top: 20px;
-            display: inline-block;
-            background: #fff0f2;
-            padding: 8px 20px;
-            border-radius: 15px;
-            border: 1px dashed #ff4757;
-        }
+@keyframes fade {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 
-        .cake-emoji {
-            font-size: 5rem;
-            margin-bottom: 10px;
-            display: inline-block;
-            animation: bounce 2s infinite;
-        }
+h1 {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, #fff, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(244, 114, 182, 0.3);
+}
 
-        /* Wish Button */
-        .wish-btn {
-            background: linear-gradient(45deg, #ff4757, #ff6b81);
-            color: white;
-            border: none;
-            padding: 15px 35px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.4);
-            transition: 0.3s;
-            margin-top: 15px;
-        }
+.friend {
+  font-size: 36px;
+  font-weight: 700;
+  margin: 15px 0 25px;
+  color: #ffd700;
+  text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+  letter-spacing: 1px;
+}
 
-        .wish-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 25px rgba(255, 71, 87, 0.5);
-        }
+.friend span {
+  font-family: 'Great Vibes', cursive;
+  font-size: 52px;
+  display: block;
+  margin-top: 5px;
+  color: #fbbf24;
+}
 
-        /* Animations */
-        @keyframes shake {
-            0% { transform: rotate(0deg); }
-            10% { transform: rotate(-10deg); }
-            20% { transform: rotate(12deg); }
-            30% { transform: rotate(-10deg); }
-            40% { transform: rotate(9deg); }
-            50% { transform: rotate(0deg); }
-            100% { transform: rotate(0deg); }
-        }
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-        @keyframes shine {
-            to { background-position: 200% center; }
-        }
+p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #e2e8f0;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
 
-        /* Floating Elements */
-        .balloon {
-            position: absolute;
-            width: 50px;
-            height: 65px;
-            border-radius: 50%;
-            bottom: -100px;
-            opacity: 0.6;
-            animation: floatUp 8s linear infinite;
-            z-index: 1;
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
-            100% { transform: translateY(-120vh) rotate(30deg); opacity: 0; }
-        }
-    </style>
+button {
+  margin-top: 20px;
+  padding: 16px 45px;
+  border: none;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ffffff, #f1f5f9);
+  color: #4c1d95;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+button:hover {
+  transform: scale(1.08) translateY(-3px);
+  box-shadow: 0 15px 35px rgba(255, 255, 255, 0.4);
+  background: #ffffff;
+}
+
+#message {
+  display: none;
+  margin-top: 30px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 22px;
+  animation: pop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  color: #ffe66d;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.heart {
+  position: absolute;
+  top: -50px;
+  font-size: 24px;
+  animation: fall linear forwards;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  margin-top: 30px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 1px;
+}
+
+</style>
 </head>
+
 <body>
 
-    <!-- Real Instrumental Happy Birthday Music Source -->
-    <audio id="bg-music" loop>
-        <source src="https://openaudio.co/embed/a976378e906b3a2779a1f26cc4e9db51d3886cd7/happy-birthday-instrumental.mp3" type="audio/mp3">
-        <!-- Fallback music backup link just in case -->
-        <source src="https://audio.jofre.de/happy_birthday.mp3" type="audio/mp3">
-    </audio>
+<div class="card">
 
-    <!-- STEP 1: The Gift Box Surprise -->
-    <div id="gift-container" onclick="openGift()">
-        <div class="gift-box">🎁</div>
-        <div class="click-text">Chacha Ji, Click Here! ✨</div>
-    </div>
+  <h1>🤝 Happy Friendship Day</h1>
 
-    <!-- STEP 2: The Main Birthday Card -->
-    <div class="card" id="birthday-card">
-        <div class="cake-emoji">🎂</div>
-        <h1>Happy Birthday</h1>
-        <h2>Chacha Ji! 🎉🕺</h2>
-        <hr style="border: 0; border-top: 2px dashed #ffb6c1; margin: 20px 0;">
-        <p>
-            Aapko janamdin ki dher saari shubhkaamnaayein! 🌟 <br>
-            Bhagwan kare aapka yeh saal khushiyon, achhi sehat aur tarakki se bhara ho. 
-            Mera cool mentor aur sabse pyaara chacha hone ke liye Thank You! ❤️
-        </p>
-        
-        <div class="dolu-name">Aapka Pyaara Bhatija, Dolu ❤️</div>
-        <br>
-        <button class="wish-btn" onclick="blastMore()">Ek Aur Surprise! 🚀</button>
-    </div>
+  <div class="friend">
+    To My Best Friend,
+    <span>Suraj Tiwari</span>
+  </div>
 
-    <script>
-        // Floating Balloons Generator
-        const colors = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502', '#9b59b6', '#ff6b81'];
-        for (let i = 0; i < 25; i++) {
-            let balloon = document.createElement('div');
-            balloon.className = 'balloon';
-            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-            balloon.style.left = Math.random() * 100 + 'vw';
-            balloon.style.animationDuration = (5 + Math.random() * 5) + 's';
-            balloon.style.animationDelay = (Math.random() * 6) + 's';
-            document.body.appendChild(balloon);
-        }
+  <p>
+    A true friend is someone who makes every moment brighter,<br>
+    every challenge easier, and every memory unforgettable.<br><br>
+    Thank you for always being there, for making me laugh,<br>
+    and for being an amazing part of my life.
+  </p>
 
-        // Function to open gift, play music, and trigger first blast
-        function openGift() {
-            document.getElementById('gift-container').style.display = 'none';
-            const card = document.getElementById('birthday-card');
-            card.style.display = 'block';
-            
-            // Play Birthday Music (Triggered on click, so browser won't block it)
-            const music = document.getElementById('bg-music');
-            music.volume = 0.6;
-            music.play().catch((err) => console.log("Music click play blocked:", err));
+  <button onclick="showWish(this)">
+    Open Your Surprise 🎁
+  </button>
 
-            setTimeout(() => {
-                card.classList.add('show');
-                // Big Confetti Blast
-                triggerConfetti(200);
-            }, 50);
-        }
+  <div id="message">
+    ❤️ <b>Happy Friendship Day, Suraj!</b> ❤️
+    <br><br>
+    May our friendship stay strong forever. 🥂
+    <br><br>
+    <span style="font-size: 18px; color: #fff;">— Your Friend, <b>Arnav</b></span>
+  </div>
 
-        // Extra Button Blast Function
-        function blastMore() {
-            triggerConfetti(150);
-            // Firework effect
-            var duration = 3 * 1000;
-            var end = Date.now() + duration;
+  <footer>
+    Crafted with ❤️ by Arnav
+  </footer>
 
-            (function frame() {
-                confetti({
-                    particleCount: 5,
-                    angle: 60,
-                    spread: 55,
-                    origin: { x: 0 }
-                });
-                confetti({
-                    particleCount: 5,
-                    angle: 120,
-                    spread: 55,
-                    origin: { x: 1 }
-                });
+</div>
 
-                if (Date.now() < end) {
-                    requestAnimationFrame(frame);
-                }
-            }());
-        }
+<script>
 
-        // Standard Confetti Base
-        function triggerConfetti(count) {
-            confetti({
-                particleCount: count,
-                spread: 80,
-                origin: { y: 0.6 }
-            });
-        }
-    </script>
+function showWish(btn){
+  // Show Hidden Message
+  document.getElementById("message").style.display = "block";
+  btn.style.display = "none"; // Hide button after click
+
+  // Trigger Confetti Blast
+  confetti({
+    particleCount: 120,
+    spread: 80,
+    origin: { y: 0.6 }
+  });
+
+  // Extra blast after 300ms
+  setTimeout(() => {
+    confetti({
+      particleCount: 50,
+      angle: 60,
+      spread: 55,
+      origin: { x: 0 }
+    });
+    confetti({
+      particleCount: 50,
+      angle: 120,
+      spread: 55,
+      origin: { x: 1 }
+    });
+  }, 300);
+}
+
+// Background Floating Hearts
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  
+  const icons = ["❤️", "💖", "✨", "⭐", "💛"];
+  heart.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+  
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (16 + Math.random() * 24) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+  
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 8000);
+}
+
+setInterval(createHeart, 250);
+
+</script>
+
 </body>
 </html>
